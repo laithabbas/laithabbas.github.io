@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laith — Full Stack & Mobile Developer</title>
+<meta name="description" content="Portfolio of Laith, Flutter and Laravel developer building banking, healthcare, ISP and booking apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F5; --surface:#FFFFFF; --ink:#14213D; --muted:#56657C;
+  --line:#D5DCE6; --sky:#0468D7; --amber:#E9A21F; --chip:#E1E7F0;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1729; --surface:#16233D; --ink:#E8EDF5; --muted:#9CABC2;
+    --line:#26365A; --sky:#5AA9FF; --amber:#F2B84B; --chip:#1D2C4B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1729; --surface:#16233D; --ink:#E8EDF5; --muted:#9CABC2;
+  --line:#26365A; --sky:#5AA9FF; --amber:#F2B84B; --chip:#1D2C4B;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+
+/* Top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.mark{font:800 1.25rem var(--display);text-decoration:none;color:var(--ink)}
+.top nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:3rem 0 4.5rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;max-width:14ch}
+.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:52ch;margin:1.5rem 0 2rem}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.stack-line{margin-top:2rem;color:var(--muted);font-size:.95rem}
+.stack-line strong{color:var(--ink);font-weight:600}
+
+/* Phone home screen: the memorable element */
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/18.5;background:var(--ink);border-radius:44px;padding:12px;box-shadow:0 30px 60px -25px rgba(20,33,61,.55)}
+.screen{height:100%;border-radius:34px;background:linear-gradient(160deg,#0468D7 0%,#123A7A 55%,#14213D 100%);padding:2.6rem 1.1rem 1rem;display:flex;flex-direction:column}
+.clock{color:#fff;font:700 2.6rem var(--display);text-align:center}
+.date{color:rgba(255,255,255,.75);text-align:center;font-size:.8rem;margin-bottom:1.6rem}
+.grid-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem .6rem}
+.app{display:flex;flex-direction:column;align-items:center;gap:.35rem;text-decoration:none}
+.app span.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 1.05rem var(--display);box-shadow:0 4px 10px rgba(0,0,0,.25);animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.app span.nm{color:#fff;font-size:.68rem;white-space:nowrap}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Sections */
+section{padding:4rem 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.sec-head p{color:var(--muted);max-width:46ch;margin:.5rem 0 0}
+
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filters button{font:500 .9rem var(--body);padding:.5rem .95rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;display:flex;flex-direction:column;gap:.9rem}
+.proj.featured{grid-column:span 2;border-width:2px;border-color:var(--ink)}
+.proj[hidden]{display:none}
+.proj-top{display:flex;gap:1rem;align-items:center}
+.proj-top .ic{width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;color:#fff;font:800 1.15rem var(--display)}
+.proj h3{font-size:1.35rem}
+.client{color:var(--muted);font-size:.92rem}
+.proj p{margin:0;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.3rem}
+.tag{background:var(--chip);color:var(--ink);font-size:.8rem;font-weight:500;padding:.25rem .65rem;border-radius:8px}
+.tag.status{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+.proj ul{margin:0;padding-left:1.1rem;color:var(--ink)}
+.proj ul li{margin:.2rem 0}
+
+/* Experience timeline (real sequence) */
+.timeline{display:grid;gap:0;max-width:760px}
+.role{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.role:last-child{border-bottom:0}
+.when{color:var(--muted);font-weight:500;font-size:.95rem}
+.role h3{font-size:1.2rem}
+.role .org{color:var(--sky);font-weight:600;margin:.15rem 0 .4rem}
+.role p{margin:0;color:var(--muted)}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.skills h3{font-size:1.1rem;margin-bottom:.7rem}
+.skills ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.skills li{padding:.3rem 0;border-bottom:1px dotted var(--line)}
+
+/* Education & research */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.edu .box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.edu h3{font-size:1.2rem;margin-bottom:.3rem}
+.edu .meta{color:var(--muted);font-size:.95rem;margin-bottom:.6rem}
+.edu p{margin:0}
+.research{margin-top:1.25rem;background:var(--ink);color:var(--paper);border-radius:18px;padding:1.75rem}
+.research h3{font-size:1.35rem;margin-bottom:.5rem;max-width:30ch}
+.research p{margin:0;opacity:.85;max-width:65ch}
+
+/* Contact */
+.contact{text-align:left}
+.contact h2{font-size:clamp(2rem,5vw,3.4rem);max-width:16ch}
+.contact p{color:var(--muted);max-width:55ch;margin:1rem 0 1.75rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:1.5rem}
+  .phone{width:min(260px,80%)}
+  .proj.featured{grid-column:auto}
+  .edu{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;gap:.3rem}
+  .top nav{display:none}
+}
+@media (max-width:380px){.projects{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">Laith</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>I build the apps people use to bank, book, and stay connected.</h1>
+        <p class="lede">Full stack developer and project lead working mainly in Flutter and Laravel. I’ve shipped mobile apps for a bank, internet providers, healthcare and sports clients, and published them on Google Play and the App Store.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See my apps</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <p class="stack-line"><strong>Flutter</strong> &amp; Dart, <strong>Laravel</strong>, <strong>Node.js</strong>, Firebase, REST APIs. Based in Syria, working remotely.</p>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="clock" id="clock">9:41</div>
+          <div class="date" id="date">Portfolio</div>
+          <div class="grid-icons" id="homeIcons"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="sec-head">
+        <div>
+          <h2 id="work-h">Apps I’ve worked on</h2>
+          <p>Client and freelance projects, from mobile banking to internal enterprise tools.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by industry">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="fintech" aria-pressed="false">Banking</button>
+          <button type="button" data-filter="health" aria-pressed="false">Healthcare</button>
+          <button type="button" data-filter="isp" aria-pressed="false">Internet providers</button>
+          <button type="button" data-filter="sports" aria-pressed="false">Sports</button>
+          <button type="button" data-filter="enterprise" aria-pressed="false">Enterprise</button>
+        </div>
+      </div>
+
+      <div class="projects" id="projects">
+
+        <article class="proj featured" data-cat="fintech">
+          <div class="proj-top">
+            <span class="ic" style="background:#0B4F8A">ATB</span>
+            <div><h3>ATB Mobile Banking</h3><div class="client">Al-Ahli Credit Bank (بنك الائتمان الأهلي)</div></div>
+          </div>
+          <p>A mobile banking app for the bank’s customers. I built the Flutter client and connected it to the bank’s ASP.NET backend services.</p>
+          <ul>
+            <li>Customer-facing banking features in a single cross-platform codebase</li>
+            <li>Integration with the bank’s ASP.NET APIs</li>
+          </ul>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">ASP.NET backend</span><span class="tag">Banking</span></div>
+        </article>
+
+        <article class="proj" data-cat="health">
+          <div class="proj-top">
+            <span class="ic" style="background:#0E9F8E">S</span>
+            <div><h3>Sahati</h3><div class="client">SpaceCraft Company</div></div>
+          </div>
+          <p>A healthcare app for patients. I work across the Flutter user app and the Laravel backend behind it.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Laravel</span><span class="tag status">Active, since 2026</span></div>
+        </article>
+
+        <article class="proj" data-cat="sports">
+          <div class="proj-top">
+            <span class="ic" style="background:#3E9B2F">WP</span>
+            <div><h3>WePadel</h3><div class="client">SpaceCraft Company</div></div>
+          </div>
+          <p>Lets players book padel courts and coaches. Flutter user app with a Laravel backend handling bookings.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Laravel</span><span class="tag status">Active, since 2026</span></div>
+        </article>
+
+        <article class="proj featured" data-cat="enterprise">
+          <div class="proj-top">
+            <span class="ic" style="background:#6A3FB5">M</span>
+            <div><h3>Motahdon</h3><div class="client">SApps, for a distribution company</div></div>
+          </div>
+          <p>An internal app for a distribution company’s team, connected to their Odoo accounting system. I led the team and built the Odoo integration so orders and accounting stay in sync.</p>
+          <ul>
+            <li>Team leader on the project</li>
+            <li>Odoo accounting integration</li>
+            <li>Private internal distribution, not published to stores</li>
+          </ul>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Odoo</span><span class="tag">Team lead</span></div>
+        </article>
+
+        <article class="proj" data-cat="isp">
+          <div class="proj-top">
+            <span class="ic" style="background:#E0582B">E</span>
+            <div><h3>E-LCOM Subscriber App</h3><div class="client">ELCOM, Syria</div></div>
+          </div>
+          <p>Gives internet subscribers one place to manage their ELCOM account and service.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">ISP</span><span class="tag status">Active, since 2025</span></div>
+        </article>
+
+        <article class="proj" data-cat="sports">
+          <div class="proj-top">
+            <span class="ic" style="background:#1F2A44">SW</span>
+            <div><h3>SWIN</h3><div class="client">Flexinovo</div></div>
+          </div>
+          <p>A sports data app built in Flutter on top of a Node.js backend and a large PostgreSQL database.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+        </article>
+
+        <article class="proj" data-cat="isp">
+          <div class="proj-top">
+            <span class="ic" style="background:#C8102E">MTS</span>
+            <div><h3>MTS</h3><div class="client">Takamol</div></div>
+          </div>
+          <p>Subscriber app for an internet service provider. Published on Google Play and the App Store.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">ISP</span><span class="tag">Published</span></div>
+        </article>
+
+        <article class="proj" data-cat="isp">
+          <div class="proj-top">
+            <span class="ic" style="background:#0077B6">iN</span>
+            <div><h3>iNet</h3><div class="client">Takamol</div></div>
+          </div>
+          <p>Subscriber app for an internet service provider. Published on Google Play and the App Store.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">ISP</span><span class="tag">Published</span></div>
+        </article>
+
+        <article class="proj" data-cat="isp">
+          <div class="proj-top">
+            <span class="ic" style="background:#D98E04">T</span>
+            <div><h3>Takamol</h3><div class="client">Takamol</div></div>
+          </div>
+          <p>Takamol’s own subscriber app for its internet customers. Published on Google Play and the App Store.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">ISP</span><span class="tag">Published</span></div>
+        </article>
+
+        <article class="proj featured" data-cat="health">
+          <div class="proj-top">
+            <span class="ic" style="background:#84C455">N</span>
+            <div><h3>Noah Pharmacy System</h3><div class="client">Freelance project</div></div>
+          </div>
+          <p>A full pharmacy management system, from requirements to production. I wrote the SRS, built the Laravel backend and Flutter app, and deployed it myself.</p>
+          <ul>
+            <li>Complete software requirements specification and technical documentation</li>
+            <li>Push notifications with Firebase Cloud Messaging</li>
+            <li>Deployed on an Ubuntu VPS with Nginx, MySQL, Redis and SSL</li>
+          </ul>
+          <div class="tags"><span class="tag">Laravel</span><span class="tag">Flutter</span><span class="tag">FCM</span><span class="tag">DevOps</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
+      <div class="timeline">
+        <div class="role">
+          <div class="when">Sep 2025 – now</div>
+          <div><h3>Full Stack Developer</h3><div class="org">SpaceCraft Company, remote</div>
+          <p>Building Flutter apps and Laravel backends for healthcare and sports booking products, including Sahati and WePadel.</p></div>
+        </div>
+        <div class="role">
+          <div class="when">Team leader</div>
+          <div><h3>Team Leader</h3><div class="org">SApps</div>
+          <p>Led development of Motahdon, an internal distribution app, and built its Odoo accounting integration.</p></div>
+        </div>
+        <div class="role">
+          <div class="when">Until 2025</div>
+          <div><h3>Software Developer</h3><div class="org">Flexinovo</div>
+          <p>Developed the SWIN app in Flutter against a Node.js and PostgreSQL backend.</p></div>
+        </div>
+        <div class="role">
+          <div class="when">Freelance</div>
+          <div><h3>Mobile &amp; Backend Developer</h3><div class="org">Takamol, ELCOM, Al-Ahli Credit Bank, Noah</div>
+          <p>Delivered ISP subscriber apps, a mobile banking app, and a pharmacy management system, including store publishing and server setup.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <div class="sec-head"><h2 id="skills-h">What I work with</h2></div>
+      <div class="skills">
+        <div><h3>Mobile</h3><ul><li>Flutter &amp; Dart</li><li>BLoC state management</li><li>Clean Architecture</li><li>Dio, get_it, injectable</li><li>Firebase &amp; FCM</li></ul></div>
+        <div><h3>Backend</h3><ul><li>Laravel (PHP)</li><li>Node.js</li><li>REST API design</li><li>MySQL, PostgreSQL, Redis</li><li>Odoo integration</li></ul></div>
+        <div><h3>Delivery</h3><ul><li>Google Play &amp; App Store publishing</li><li>Ubuntu VPS, Nginx, SSL</li><li>Requirements &amp; SRS writing</li><li>Technical documentation</li><li>Project &amp; team leadership</li></ul></div>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="edu-h">
+      <div class="sec-head"><h2 id="edu-h">Education &amp; research</h2></div>
+      <div class="edu">
+        <div class="box"><h3>Master of Web Science (MWS)</h3><div class="meta">Syrian Virtual University, 2023 – 2026</div><p>Graduate research in network security, IoT and machine learning.</p></div>
+        <div class="box"><h3>Bachelor of Information Technology</h3><div class="meta">Syrian Virtual University, 2014 – 2020</div><p>Foundations in software engineering, networks and databases.</p></div>
+      </div>
+      <div class="research">
+        <h3>Detecting botnet attacks on IIoT systems using hybrid deep learning (CNN+LSTM)</h3>
+        <p>My master’s thesis combines convolutional and recurrent neural networks to spot botnet traffic in Industrial Internet of Things networks. Alongside it I’ve written literature reviews on federated learning in mobile health apps and data mining of electronic health records.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Have an app that needs building?</h2>
+      <p>I’m open to remote roles and freelance projects in Flutter, Laravel and full stack development.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr">2026</span> Laith. Built with care, like the apps above.</footer>
+</div>
+
+<script>
+(function(){
+  // Home-screen icons mirror the project cards
+  var cards = document.querySelectorAll('.proj');
+  var home = document.getElementById('homeIcons');
+  cards.forEach(function(card, i){
+    var ic = card.querySelector('.ic');
+    var name = card.querySelector('h3').textContent.split(' ')[0];
+    var a = document.createElement('div');
+    a.className = 'app';
+    var s = document.createElement('span');
+    s.className = 'ic';
+    s.style.background = ic.style.background;
+    s.style.animationDelay = (0.15 + i*0.07) + 's';
+    s.textContent = ic.textContent;
+    var n = document.createElement('span');
+    n.className = 'nm';
+    n.textContent = name;
+    a.appendChild(s); a.appendChild(n);
+    home.appendChild(a);
+  });
+
+  // Live clock on the phone
+  function tick(){
+    var d = new Date();
+    document.getElementById('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0');
+    document.getElementById('date').textContent = d.toLocaleDateString('en-GB',{weekday:'long', day:'numeric', month:'long'});
+  }
+  tick(); setInterval(tick, 30000);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Filters
+  var buttons = document.querySelectorAll('.filters button');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function(c){ c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
