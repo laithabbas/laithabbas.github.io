@@ -103,21 +103,21 @@ main,header,footer{position:relative;z-index:2}
 .mobile-menu a small{font:500 .8rem var(--mono);color:var(--purple);margin-right:.8rem;vertical-align:middle}
 
 /* Hero */
-.hero{padding-block:clamp(3rem,8vw,6.5rem) clamp(3rem,6vw,5rem)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:3rem;align-items:center}
+.hero{padding-block:clamp(2rem,5vw,3.5rem) 0}
+.hero-grid{display:block}
 .status{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem .4rem .7rem;border:1px solid var(--line-2);border-radius:999px;font:500 .82rem var(--mono);color:var(--muted);background:var(--glass)}
 .status i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.hero h1{font-size:clamp(2.8rem,7.4vw,6.4rem);font-weight:800;margin:1.6rem 0 1.5rem;letter-spacing:-.045em;line-height:.98}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;margin:1.1rem 0 1rem;letter-spacing:-.045em;line-height:.98}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .line > span{display:inline-block}
 .hero h1 .grad{background:linear-gradient(100deg,var(--fg) 10%,var(--purple) 55%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .role{font:500 clamp(.95rem,1.6vw,1.1rem) var(--mono);color:var(--cyan);min-height:1.7em;display:flex;align-items:center;gap:.6rem}
 .role::before{content:"";width:28px;height:1px;background:var(--cyan)}
-.hero-intro{color:var(--muted);font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:56ch;margin:1.2rem 0 2.2rem}
+.hero-intro{color:var(--muted);font-size:clamp(1rem,1.4vw,1.1rem);max-width:64ch;margin:.8rem 0 1.4rem}
 .hero-intro strong{color:var(--fg);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
-.socials{display:flex;gap:.6rem;margin-top:2.2rem;align-items:center}
+.socials{display:flex;gap:.6rem;margin-top:1.2rem;align-items:center}
 .socials span{font:500 .78rem var(--mono);color:var(--dim);margin-right:.4rem}
 .icon-link{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--muted);text-decoration:none;transition:color .3s,border-color .3s,background .3s}
 .icon-link:hover{color:var(--fg);border-color:var(--purple);background:var(--purple-soft)}
@@ -215,7 +215,7 @@ section{padding-block:clamp(5rem,10vw,8.5rem)}
 .skill-group[hidden]{display:none}
 
 /* Work */
-.work-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .featured{display:flex;flex-direction:column;gap:clamp(1.5rem,3vw,2.2rem)}
 .fcard{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:32px;border:1px solid var(--line);background:var(--bg-2);overflow:hidden;transform-style:preserve-3d;transition:border-color .4s}
 .fcard:hover{border-color:var(--line-2)}
@@ -315,6 +315,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
 .foot a{text-decoration:none;color:var(--muted)}
 .foot a:hover{color:var(--fg)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%,140%);padding:.8rem 1.2rem;border-radius:999px;background:var(--fg);color:var(--bg);font:600 .9rem var(--body);transition:transform .5s var(--ease)}
+.toast:empty{display:none}
 .toast.show{transform:translate(-50%,0)}
 
 /* Responsive */
@@ -350,13 +351,6 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
 
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-inner">
-    <div class="loader-mark">laith<span>.</span></div>
-    <div class="loader-bar"><i></i></div>
-    <div class="loader-count" id="loaderCount">000</div>
-  </div>
-</div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -372,8 +366,6 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
     <div class="top-bar">
       <a class="logo" href="#home" data-nav>laith<span>.</span></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#about" data-nav><span class="t" data-t="About">About</span></a>
-        <a href="#skills" data-nav><span class="t" data-t="Skills">Skills</span></a>
         <a href="#work" data-nav><span class="t" data-t="Work">Work</span></a>
         <a href="#experience" data-nav><span class="t" data-t="Experience">Experience</span></a>
         <a href="#education" data-nav><span class="t" data-t="Education">Education</span></a>
@@ -387,12 +379,10 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
 </header>
 
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections">
-  <a href="#about" data-nav><small>01</small>About</a>
-  <a href="#skills" data-nav><small>02</small>Skills</a>
-  <a href="#work" data-nav><small>03</small>Work</a>
-  <a href="#experience" data-nav><small>04</small>Experience</a>
-  <a href="#education" data-nav><small>05</small>Education</a>
-  <a href="#contact" data-nav><small>06</small>Contact</a>
+  <a href="#work" data-nav><small>01</small>Work</a>
+  <a href="#experience" data-nav><small>02</small>Experience</a>
+  <a href="#education" data-nav><small>03</small>Education</a>
+  <a href="#contact" data-nav><small>04</small>Contact</a>
 </nav>
 
 <main id="home">
@@ -401,17 +391,10 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
       <div>
         <span class="status"><i></i>Available for remote roles &amp; freelance</span>
         <h1 id="hero-h">
-          <span class="line"><span>Building Digital</span></span>
-          <span class="line"><span>Experiences</span></span>
-          <span class="line"><span class="grad">That Matter.</span></span>
+          <span class="line"><span>Apps for healthcare,</span></span>
+          <span class="line"><span class="grad">banking and beyond.</span></span>
         </h1>
-        <div class="role" aria-live="polite"><span id="scramble">Senior Flutter Developer</span></div>
-        <p class="hero-intro">I’m <strong>Laith</strong>, a software engineer specializing in scalable mobile applications, modern web experiences and robust backend systems. I build with <strong>Flutter</strong>, <strong>Laravel</strong>, <strong>Node.js</strong> and <strong>Go</strong>, on top of clean architecture.</p>
-        <div class="cta-row">
-          <a class="btn primary magnetic" href="#work" data-nav>Explore My Work
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn magnetic" href="#contact" data-nav>Let’s Talk</a>
-        </div>
+        <p class="hero-intro">I’m <strong>Laith</strong>, a full stack developer. I build <strong>Flutter</strong> apps and the <strong>Laravel</strong>, <strong>Node.js</strong> and <strong>Go</strong> backends behind them. Here’s what I’ve shipped.</p>
         <div class="socials">
           <span>Find me</span>
           <a class="icon-link magnetic" href="https://www.linkedin.com/in/laith-abbas-a6610a357/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
@@ -419,105 +402,16 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
           <a class="icon-link magnetic" href="#contact" data-nav aria-label="Email address">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
         </div>
-        <a class="scroll-ind" href="#about" data-nav><span class="mouse"></span>Scroll to explore</a>
       </div>
 
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="stack" id="stack">
-          <div class="ring3d"></div>
-          <div class="orb o1"></div>
-          <div class="layer device">
-            <div class="device-screen">
-              <div class="d-top"><span>9:41</span><span>● ● ●</span></div>
-              <div class="d-hello">Good evening</div>
-              <div class="d-card"><small>BLoC · state: loaded</small><b>12,480.00</b><small>Clean Architecture</small></div>
-              <div class="d-row"><div class="d-tile">REST</div><div class="d-tile">FCM</div><div class="d-tile">Maps</div></div>
-              <div class="d-list">
-                <div class="d-item"><i></i><s></s></div>
-                <div class="d-item"><i></i><s style="max-width:70%"></s></div>
-                <div class="d-item"><i></i><s style="max-width:85%"></s></div>
-              </div>
-              <div class="d-nav"><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
-          <div class="layer chip c1"><span class="k">class</span> <span class="f">AuthBloc</span> <span class="k">extends</span><br>&nbsp;&nbsp;<span class="f">Bloc</span>&lt;AuthEvent, AuthState&gt; {</div>
-          <div class="layer chip c2"><span class="f">Route</span>::<span class="s">apiResource</span>(<br>&nbsp;&nbsp;<span class="s">'orders'</span>, OrderController::<span class="k">class</span>);</div>
-          <div class="layer chip c3"><span class="c">// go</span><br><span class="k">func</span> <span class="f">main</span>() { http.ListenAndServe(<span class="s">":8080"</span>, r) }</div>
-          <div class="orb o2"></div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Flutter</span><span>Dart</span><span>Laravel</span><span>Node.js</span><span>Go</span><span>Firebase</span><span>PostgreSQL</span><span>Clean Architecture</span><span>BLoC</span><span>REST APIs</span>
-      <span>Flutter</span><span>Dart</span><span>Laravel</span><span>Node.js</span><span>Go</span><span>Firebase</span><span>PostgreSQL</span><span>Clean Architecture</span><span>BLoC</span><span>REST APIs</span>
-    </div>
-  </div>
-
-  <section id="about" aria-labelledby="about-h">
-    <div class="wrap">
-      <div class="about-grid">
-        <h2 id="about-h" class="statement reveal">I turn complex requirements into apps that feel simple, <em>and into code that stays easy to change.</em></h2>
-        <div class="about-copy reveal">
-          <p>I’m a software engineer who works across the whole product: the <strong>Flutter</strong> app people hold in their hands, and the <strong>Laravel</strong>, <strong>Node.js</strong> or <strong>Go</strong> services behind it.</p>
-          <p>I’ve built apps for a bank, internet providers, healthcare and sports businesses, and an internal tool for a distribution company. I’ve also led a team and handled the parts that come after the code: store publishing, servers, and documentation.</p>
-          <p>My philosophy is simple. Software should be <strong>fast for users</strong> and <strong>clear for the next developer</strong>. Good architecture is what makes both possible as a product grows.</p>
-        </div>
-      </div>
-
-      <div class="principles">
-        <div class="principle reveal-item">
-          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/></svg></div>
-          <h3>Scalable architecture</h3>
-          <p>Clean Architecture and BLoC keep features independent, so a new module doesn’t break three old ones.</p>
-        </div>
-        <div class="principle reveal-item">
-          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-          <h3>Performance first</h3>
-          <p>Smooth screens, lean API calls and well-indexed queries. Speed is a feature people notice immediately.</p>
-        </div>
-        <div class="principle reveal-item">
-          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-          <h3>Clean code</h3>
-          <p>SOLID principles, dependency injection and readable naming, written for the person who maintains it next.</p>
-        </div>
-      </div>
-
-      <h3 class="process-head">How I approach a problem</h3>
-      <div class="process">
-        <div class="step reveal-item"><span class="step-n">Step 1</span><h3>Understand</h3><p>Clarify the business goal, the users and the constraints before writing code.</p></div>
-        <div class="step reveal-item"><span class="step-n">Step 2</span><h3>Design</h3><p>Model the data, define the API contract and split the app into clear layers.</p></div>
-        <div class="step reveal-item"><span class="step-n">Step 3</span><h3>Build</h3><p>Ship in small, testable pieces with steady feedback from the team and client.</p></div>
-        <div class="step reveal-item"><span class="step-n">Step 4</span><h3>Refine</h3><p>Measure, fix bottlenecks and document, so the product keeps improving after launch.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <div class="skills-head">
-        <div>
-          <h2 id="skills-h" class="sec-title">The stack I build with.</h2>
-        </div>
-        <div class="tabs" id="tabs" role="group" aria-label="Filter skills by category">
-          <span class="tab-pill" id="tabPill"></span>
-          <button type="button" data-g="all" aria-pressed="true">All</button>
-          <button type="button" data-g="mobile" aria-pressed="false">Mobile</button>
-          <button type="button" data-g="backend" aria-pressed="false">Backend</button>
-          <button type="button" data-g="tools" aria-pressed="false">Tools</button>
-        </div>
-      </div>
-      <div class="skill-groups" id="skillGroups"></div>
-    </div>
-  </section>
-
-  <section id="work" aria-labelledby="work-h">
+  <section id="work" aria-labelledby="work-h" style="padding-top:clamp(1.5rem,3vw,2.5rem)">
     <div class="wrap">
       <div class="work-head">
         <div>
-          <h2 id="work-h" class="sec-title">Apps I’ve built and shipped.</h2>
+          <h2 id="work-h" class="sec-title" style="font-size:clamp(1.6rem,3vw,2.2rem)">Apps I’ve built and shipped.</h2>
         </div>
         <p class="sec-sub">Client and freelance work across banking, healthcare, sports, telecom, e-commerce and enterprise.</p>
       </div>
@@ -525,15 +419,14 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
       <div class="featured">
         <article class="fcard" data-cursor="View">
           <div class="fcard-body">
-            <div class="fcard-meta"><span class="ind">Banking</span><span>/</span><span>Mobile</span></div>
-            <h3>ATB Mobile Banking</h3>
-            <div class="client">Al-Ahli Credit Bank (بنك الائتمان الأهلي)</div>
-            <p class="desc">A mobile banking app for the bank’s customers. I built the Flutter client and integrated it with the bank’s ASP.NET backend services.</p>
-            <ul><li>Customer banking features in one cross-platform codebase</li><li>Integration with the bank’s ASP.NET APIs</li></ul>
-            <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.atb.atbapp" target="_blank" rel="noopener" data-cursor-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.6 2.6-11.7 6.7 9.1-9.3Zm3.8-4.1 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.8 2.8-2.9ZM5.8 1.6l11.7 6.7-2.6 2.6-9.1-9.3Z"/></svg>Google Play</a></div>
-            <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">ASP.NET API</span><span class="tag live">Published</span></div>
+            <div class="fcard-meta"><span class="ind">Healthcare</span><span>/</span><span>Mobile + Backend</span></div>
+            <h3>Nexus HIS</h3>
+            <div class="client">Hospital Information System · Iraq</div>
+            <p class="desc">A hospital information system used by doctors and nurses on the ward. I built the Flutter app and contributed to the Go and PostgreSQL backend behind it.</p>
+            <ul><li>Clinical task workflow based on FHIR R5: accept, start, complete, with vital signs and procedures recorded on the chart</li><li>Ward patients with allergies, vital signs history, conditions and medications</li><li>Prescriptions with allergy and drug-interaction checks, plus lab and radiology orders, with permissions by role</li><li>Biometric sign-in, Clean Architecture with BLoC, and automated tests</li></ul>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">FHIR R5</span><span class="tag">BLoC</span></div>
           </div>
-          <div class="fcard-visual" style="--c:#2563EB"><div class="glow"></div><div class="vgrid"></div><div class="mock back l" data-mock="ATB|Accounts"></div><div class="mock back r" data-mock="ATB|Transfers"></div><div class="mock front" data-mock="ATB|Mobile Banking"></div></div>
+          <div class="fcard-visual" style="--c:#14696A"><div class="glow"></div><div class="vgrid"></div><div class="mock back l" data-mock="H|Tasks"></div><div class="mock back r" data-mock="H|Patients"></div><div class="mock front" data-mock="H|Nexus HIS"></div></div>
         </article>
 
         <article class="fcard" data-cursor="View">
@@ -551,14 +444,15 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
 
         <article class="fcard" data-cursor="View">
           <div class="fcard-body">
-            <div class="fcard-meta"><span class="ind">Healthcare</span><span>/</span><span>Mobile + Backend</span></div>
-            <h3>Nexus HIS</h3>
-            <div class="client">Hospital Information System · Iraq</div>
-            <p class="desc">A hospital information system used by doctors and nurses on the ward. I built the Flutter app and contributed to the Go and PostgreSQL backend behind it.</p>
-            <ul><li>Clinical task workflow based on FHIR R5: accept, start, complete, with vital signs and procedures recorded on the chart</li><li>Ward patients with allergies, vital signs history, conditions and medications</li><li>Prescriptions with allergy and drug-interaction checks, plus lab and radiology orders, with permissions by role</li><li>Biometric sign-in, Clean Architecture with BLoC, and automated tests</li></ul>
-            <div class="tags"><span class="tag">Flutter</span><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">FHIR R5</span><span class="tag">BLoC</span></div>
+            <div class="fcard-meta"><span class="ind">Banking</span><span>/</span><span>Mobile</span></div>
+            <h3>ATB Mobile Banking</h3>
+            <div class="client">Al-Ahli Credit Bank (بنك الائتمان الأهلي)</div>
+            <p class="desc">A mobile banking app for the bank’s customers. I built the Flutter client and integrated it with the bank’s ASP.NET backend services.</p>
+            <ul><li>Customer banking features in one cross-platform codebase</li><li>Integration with the bank’s ASP.NET APIs</li></ul>
+            <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.atb.atbapp" target="_blank" rel="noopener" data-cursor-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.6 2.6-11.7 6.7 9.1-9.3Zm3.8-4.1 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.8 2.8-2.9ZM5.8 1.6l11.7 6.7-2.6 2.6-9.1-9.3Z"/></svg>Google Play</a></div>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">ASP.NET API</span><span class="tag live">Published</span></div>
           </div>
-          <div class="fcard-visual" style="--c:#14696A"><div class="glow"></div><div class="vgrid"></div><div class="mock back l" data-mock="H|Tasks"></div><div class="mock back r" data-mock="H|Patients"></div><div class="mock front" data-mock="H|Nexus HIS"></div></div>
+          <div class="fcard-visual" style="--c:#2563EB"><div class="glow"></div><div class="vgrid"></div><div class="mock back l" data-mock="ATB|Accounts"></div><div class="mock back r" data-mock="ATB|Transfers"></div><div class="mock front" data-mock="ATB|Mobile Banking"></div></div>
         </article>
 
         <article class="fcard" data-cursor="View">
@@ -744,56 +638,6 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
   var hasG = typeof window.gsap !== 'undefined';
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  /* ---------- Skills data ---------- */
-  var groups = [
-    {id:'mobile', title:'Mobile Development', items:[
-      ['Flutter','Fl','#0EA5E9'],['Dart','Da','#0284C7'],['BLoC','Bl','#8B5CF6'],['Clean Architecture','CA','#6D28D9'],
-      ['Firebase','Fb','#F59E0B'],['REST APIs','{ }','#22D3EE'],['Google Maps API','Mp','#16A34A'],['Push Notifications','Pn','#EC4899']]},
-    {id:'backend', title:'Backend Development', items:[
-      ['Laravel','Lv','#EF4444'],['PHP','php','#6366F1'],['Node.js','Nd','#22C55E'],['Go','Go','#06B6D4'],
-      ['MySQL','My','#0EA5E9'],['PostgreSQL','Pg','#3B82F6'],['RESTful APIs','API','#A855F7']]},
-    {id:'tools', title:'Tools & Technologies', items:[
-      ['Git','Gt','#F97316'],['GitHub','GH','#64748B'],['Postman','Pm','#EA580C'],
-      ['Firebase','Fb','#F59E0B'],['Figma','Fg','#D946EF'],['VS Code','VS','#0EA5E9'],['Android Studio','AS','#22C55E']]}
-  ];
-  var sg = document.getElementById('skillGroups');
-  groups.forEach(function(g){
-    var wrap = document.createElement('div');
-    wrap.className = 'skill-group'; wrap.dataset.g = g.id;
-    var head = document.createElement('div'); head.className = 'group-title';
-    var h = document.createElement('h3'); h.textContent = g.title;
-    var c = document.createElement('span'); c.textContent = g.items.length + ' items';
-    head.appendChild(h); head.appendChild(c);
-    var grid = document.createElement('div'); grid.className = 'skill-grid';
-    g.items.forEach(function(it){
-      var s = document.createElement('div'); s.className = 'skill';
-      var gl = document.createElement('span'); gl.className = 'glyph'; gl.textContent = it[1];
-      gl.style.background = 'linear-gradient(145deg,'+it[2]+','+it[2]+'99)';
-      gl.style.boxShadow = '0 8px 20px -10px '+it[2];
-      var b = document.createElement('b'); b.textContent = it[0];
-      s.appendChild(gl); s.appendChild(b); grid.appendChild(s);
-    });
-    wrap.appendChild(head); wrap.appendChild(grid); sg.appendChild(wrap);
-  });
-
-  /* Skill tabs */
-  var tabs = document.querySelectorAll('#tabs button'), pill = document.getElementById('tabPill');
-  function movePill(btn){ pill.style.left = btn.offsetLeft + 'px'; pill.style.width = btn.offsetWidth + 'px'; }
-  movePill(tabs[0]);
-  window.addEventListener('resize', function(){ movePill(document.querySelector('#tabs button[aria-pressed="true"]')); });
-  tabs.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var g = btn.dataset.g;
-      tabs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      movePill(btn);
-      document.querySelectorAll('.skill-group').forEach(function(el){ el.hidden = !(g === 'all' || el.dataset.g === g); });
-      if (hasG && !reduce){
-        gsap.fromTo('.skill-group:not([hidden]) .skill', {y:24, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.55, stagger:.035, ease:'power3.out', overwrite:true});
-      }
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    });
-  });
-
   /* Spotlight positions */
   document.addEventListener('pointermove', function(e){
     var t = e.target.closest && e.target.closest('.skill, .app, .fcard');
@@ -837,7 +681,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
 
   /* ---------- Text scramble ---------- */
   var roles = ['Senior Flutter Developer','Mobile App Engineer','Backend Developer'];
-  var el = document.getElementById('scramble'), chars = '!<>-_\\/[]{}=+*^?#01';
+  var el = document.getElementById('scramble') || document.createElement('span'), chars = '!<>-_\\/[]{}=+*^?#01';
   function scrambleTo(text, done){
     var from = el.textContent, len = Math.max(from.length, text.length), q = [];
     for (var i=0;i<len;i++){ var s = Math.floor(Math.random()*16), e = s + Math.floor(Math.random()*16); q.push([from[i]||'', text[i]||'', s, e]); }
@@ -937,43 +781,16 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
     document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
   }
 
-  /* ---------- Loader counter ---------- */
-  var lc = document.getElementById('loaderCount');
-  if (!reduce){
-    var start = performance.now();
-    (function count(now){
-      var p = Math.min(1, (now - start) / 1400);
-      var e = 1 - Math.pow(1 - p, 3);
-      lc.textContent = String(Math.round(e*100)).padStart(3,'0');
-      if (p < 1) requestAnimationFrame(count);
-    })(start);
-  }
-
   if (!hasG || reduce) return;
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Hero intro ---------- */
-  var intro = gsap.timeline({delay:1.55, defaults:{ease:'expo.out'}});
+  var intro = gsap.timeline({delay:0, defaults:{ease:'expo.out'}});
   intro.from('.hero h1 .line > span', {yPercent:110, rotate:3, duration:1.2, stagger:.1})
        .from('.status', {y:16, opacity:0, duration:.8}, 0)
-       .from('.role, .hero-intro', {y:24, opacity:0, duration:.9, stagger:.08}, .35)
-       .from('.hero .cta-row > *, .socials > *', {y:20, opacity:0, duration:.8, stagger:.05}, .5)
-       .from('.scroll-ind', {opacity:0, duration:.8}, .8)
-       .from('.stack .layer, .stack .orb, .ring3d', {opacity:0, z:-200, y:60, duration:1.4, stagger:.08}, .2)
+       .from('.hero-intro', {y:24, opacity:0, duration:.9, stagger:.08}, .35)
+       .from('.socials > *', {y:20, opacity:0, duration:.8, stagger:.05}, .5)
        .from('.top-bar', {y:-30, opacity:0, duration:1}, 0);
-
-  /* ---------- 3D stack mouse tilt ---------- */
-  var stack = document.getElementById('stack');
-  if (fine){
-    var rx = gsap.quickTo(stack, 'rotationX', {duration:1.2, ease:'power3'});
-    var ry = gsap.quickTo(stack, 'rotationY', {duration:1.2, ease:'power3'});
-    gsap.set(stack, {rotationX:8, rotationY:-16});
-    window.addEventListener('pointermove', function(e){
-      var nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
-      ry(-16 + nx*22); rx(8 - ny*16);
-    });
-  }
-  gsap.to('.stage', {yPercent:-12, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
 
   /* ---------- Scroll reveals (transform only, content stays visible) ---------- */
   gsap.utils.toArray('.sec-label, .sec-title, .sec-sub, .reveal, .process-head, .more-head').forEach(function(el){
@@ -982,10 +799,6 @@ footer{border-top:1px solid var(--line);padding-block:2rem}
   ScrollTrigger.batch('.reveal-item', {
     start:'top 92%', once:true,
     onEnter:function(batch){ gsap.from(batch, {y:60, scale:.97, duration:1, stagger:.09, ease:'expo.out'}); }
-  });
-  ScrollTrigger.batch('.skill', {
-    start:'top 95%', once:true,
-    onEnter:function(batch){ gsap.from(batch, {y:30, scale:.94, duration:.8, stagger:.04, ease:'back.out(1.6)'}); }
   });
   ScrollTrigger.batch('.app', {
     start:'top 92%', once:true,
